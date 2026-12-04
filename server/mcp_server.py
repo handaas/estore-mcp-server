@@ -59,13 +59,20 @@ def call_api(product_id: str, params: dict) -> dict:
     # 调用API
     url = f'https://console.handaas.com/api/v1/integrator/call_api/{INTEGRATOR_ID}'
     try:
-        response = requests.post(url, data=call_params)
+        response = requests.post(url, data=call_params, timeout=30)
         if response.status_code == 200:
-            response_json = response.json()
+            try:
+                response_json = response.json()
+            except ValueError:
+                return "查询失败：上游返回非 JSON 响应"
+            if not isinstance(response_json, dict):
+                return "查询失败：上游返回非对象响应"
             return response_json.get("data", None) or response_json.get("msgCN", None) or response_json
         else:
             return f"接口调用失败，状态码：{response.status_code}"
-    except Exception as e:
+    except requests.Timeout:
+        return "查询失败：上游请求超时"
+    except Exception:
         return "查询失败"
     
 @mcp.tool()
@@ -239,6 +246,32 @@ def estore_bigdata_ecommerce_store_info(matchKeyword: str, keywordType: str = No
 
     # 调用API
     return call_api('66a34ccedbee527b7a831c98', params)
+
+
+@mcp.tool()
+def estore_bigdata_cumulative_sales(
+    matchKeyword: str,
+    statsMonth: str = "12",
+    keywordType: str = None,
+) -> dict:
+    """
+    查询企业电商平台累计销售概况（product_id=684ad781d4819127431fa016）。
+
+    请求参数:
+    - matchKeyword: 企业名称/ID/注册号/统一社会信用代码
+    - statsMonth: 统计月度跨度（默认 "12"）
+    - keywordType: 主体类型枚举
+    """
+    params = {"matchKeyword": matchKeyword, "statsMonth": statsMonth, "keywordType": keywordType}
+    return call_api("684ad781d4819127431fa016", {k: v for k, v in params.items() if v is not None})
+
+
+@mcp.tool()
+def estore_bigdata_independent_site_detail(matchKeyword: str) -> dict:
+    """
+    查询企业关联跨境/独立站网店详情（product_id=670781407427e966078e3b28）。
+    """
+    return call_api("670781407427e966078e3b28", {"matchKeyword": matchKeyword})
 
 
 if __name__ == "__main__":
