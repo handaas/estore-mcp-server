@@ -11,6 +11,8 @@
 - 🏬 电商店铺信息查询
 - 📦 产品类别统计
 - 🌐 平台分布分析
+- 📈 电商平台累计销售概况
+- 🌍 跨境独立站网店详情查询
 
 ## 环境要求
 
@@ -207,6 +209,30 @@ python server/mcp_server.py streamable-http
   - `isExpired`: 网店是否过期
 - `overview`: 网店数据概览
 
+### 5. estore_bigdata_cumulative_sales
+**功能**: 电商平台累计销售概况
+
+查询企业在电商平台的累计销售统计概况。
+
+**参数**:
+- `matchKeyword` (必需): 匹配关键词 - 企业名称/注册号/统一社会信用代码/企业id
+- `statsMonth` (可选): 统计月度跨度，默认 `"12"`
+- `keywordType` (可选): 主体类型 - name：企业名称，nameId：企业id，regNumber：注册号，socialCreditCode：统一社会信用代码
+
+**返回值**:
+- 电商平台累计销量及销售额统计概况
+
+### 6. estore_bigdata_independent_site_detail
+**功能**: 跨境/独立站网店详情查询
+
+查询企业关联的跨境或独立站网店详情信息。
+
+**参数**:
+- `matchKeyword` (必需): 匹配关键词 - 独立站域名或网店标识
+
+**返回值**:
+- 独立站网店基础信息与运营概况
+
 ## 使用场景
 
 1. **电商运营分析**: 了解企业在各电商平台的运营情况和市场表现
@@ -243,3 +269,9 @@ python server/mcp_server.py streamable-http
 9. 小米关联的网店总数有多少？店铺详细信息如何？
 10. 华为的网店主要分布在哪些平台？掌柜名称都是什么？
 11. 比亚迪的电商店铺经营状况如何？有过期的店铺吗？
+
+### estore_bigdata_cumulative_sales (电商平台累计销售概况)
+1. 查询某品牌企业近 12 个月的电商平台累计销售概况
+
+### estore_bigdata_independent_site_detail (跨境/独立站网店详情查询)
+1. 查询某跨境独立站网店的详细信息
