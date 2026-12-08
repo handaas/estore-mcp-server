@@ -13,6 +13,9 @@
 - 🌐 平台分布分析
 - 📈 电商平台累计销售概况
 - 🌍 跨境独立站网店详情查询
+- 🏬 企业分支机构网络查询
+- 🌐 企业对外投资与子公司穿透查询
+- ™️ 企业商标概况与类别分布查询
 
 ## 环境要求
 
@@ -114,6 +117,20 @@ python server/mcp_server.py streamable-http
 
 
 ## 可用工具
+
+本服务共提供 **9 个工具**：
+
+| 序号 | 工具英文名 | 工具中文名 | 核心说明 |
+| ---: | --- | --- | --- |
+| 1 | `estore_bigdata_fuzzy_search` | 关键词查询企业 | 按企业名称、人名、品牌、产品、岗位等关键词模糊查询相关企业列表 |
+| 2 | `estore_bigdata_global_online_store_profile` | 企业国内外网店概况 | 提供企业在国内外的网店概况信息，通过输入企业的相关标识信息查询，输出企业网店的数量、商品总量、… |
+| 3 | `estore_bigdata_ecommerce_product_profile` | 企业电商商品概况 | 企业的关键识别信息（如企业名称、注册号等）查询其在电商平台上的店铺及商品概况，包括品牌信息、评… |
+| 4 | `estore_bigdata_ecommerce_store_info` | 电商网店信息 | 输入特定的企业标识信息（如企业名称、注册号等）来查询与该企业相关联的网店信息，并返回网店的详细… |
+| 5 | `estore_bigdata_cumulative_sales` | 企业累计销售情况 | 查询企业电商平台累计销售概况 |
+| 6 | `estore_bigdata_independent_site_detail` | 独立站详情 | 查询企业关联跨境/独立站网店详情 |
+| 7 | `estore_bigdata_enterprise_branch_info` | 分支机构 | 查询企业全国分公司与营业部等工商分支机构清单及经营状态 |
+| 8 | `estore_bigdata_enterprise_invest_info` | 对外投资 | 查询企业控股及参股子公司清单、持股比例、认缴金额与经营状态 |
+| 9 | `estore_bigdata_trademark_profile` | 商标概况 | 统计企业名下商标总量、有效状态分布及国际分类结构 |
 
 ### 1. estore_bigdata_fuzzy_search
 **功能**: 企业关键词模糊查询
@@ -232,6 +249,43 @@ python server/mcp_server.py streamable-http
 
 **返回值**:
 - 独立站网店基础信息与运营概况
+
+### 7. estore_bigdata_enterprise_branch_info
+**功能**: 分支机构
+
+查询企业工商公示的分支机构信息，返回分公司名称、负责人、成立日期、所在地区与经营状态，用于核验区域网点与母体直营门店布局。
+
+**参数**:
+- `keyword` (必需): 企业全称
+
+**返回值**:
+- `total`: 分支机构总数
+- `resultList`: 分支机构列表（含机构名称、负责人、成立日期与经营状态等）
+
+### 8. estore_bigdata_enterprise_invest_info
+**功能**: 对外投资
+
+查询企业对外投资信息，返回被投资企业名称、统一社会信用代码、持股比例、认缴出资额、法定代表人与经营状态，用于集团子公司归集与关联排查。
+
+**参数**:
+- `keyword` (必需): 企业全称
+
+**返回值**:
+- `total`: 对外投资企业总数
+- `resultList`: 对外投资列表（含被投资企业名称、持股比例、认缴金额、成立日期与经营状态等）
+
+### 9. estore_bigdata_trademark_profile
+**功能**: 商标概况
+
+查询企业商标概况统计，返回商标总量、有效/在申/无效状态分布及 45 类国际分类分布，用于核验线上商品或店铺的品牌自主权属底座。
+
+**参数**:
+- `matchKeyword` (必需): 匹配关键词 - 企业名称/注册号/统一社会信用代码/企业id，如果没有企业全称则先调取fuzzy_search接口获取企业全称。
+- `keywordType` (可选): 主体类型 - 主体类型枚举（name：企业名称，nameId：企业id，regNumber：注册号，socialCreditCode：统一社会信用代码)
+
+**返回值**:
+- 商标总量、法律状态分布（已注册/申请中/无效等）统计
+- 国际分类分布与历年商标申请趋势统计
 
 ## 使用场景
 
